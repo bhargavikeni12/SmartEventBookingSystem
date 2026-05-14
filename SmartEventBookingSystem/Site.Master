@@ -1,0 +1,125 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="SmartEventBookingSystem.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Smart Event Booking System</title>
+
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+
+    <style>
+        body {
+            background: #f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            border-radius: 0;
+            margin-bottom: 0;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: #fff !important;
+        }
+
+        .page-card {
+            background: white;
+            padding: 30px;
+            margin-top: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .form-box {
+            max-width: 480px;
+            margin: auto;
+        }
+
+        .form-control-custom {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .btn-main {
+            background: #1f4e79;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 6px;
+            margin: 5px;
+        }
+
+        .btn-main:hover {
+            background: #163a5a;
+            color: white;
+        }
+
+        .grid-style {
+            background: white;
+            border-collapse: collapse;
+        }
+
+        .grid-style th {
+            background: #1f4e79;
+            color: white;
+            padding: 10px;
+        }
+
+        .grid-style td {
+            padding: 10px;
+        }
+
+        h1, h2 {
+            color: #1f4e79;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server"></asp:ScriptManager>
+
+        <div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="container">
+
+                <div class="navbar-header">
+                    <a class="navbar-brand" runat="server" href="~/Default.aspx">Smart Event Booking</a>
+                </div>
+
+                <ul class="nav navbar-nav">
+                    <li><a runat="server" href="~/Default.aspx">Home</a></li>
+                    <li><a runat="server" href="~/Register.aspx">Register</a></li>
+                    <li><a runat="server" href="~/Login.aspx">Login</a></li>
+                    <li><a runat="server" href="~/Dashboard.aspx">Dashboard</a></li>
+                    <li><a runat="server" href="~/ManageEvents.aspx">Manage Events</a></li>
+                    <li><a runat="server" href="~/ViewEvents.aspx">View Events</a></li>
+                    <li><a runat="server" href="~/BookEvents.aspx">Book Events</a></li>
+                    <li><a runat="server" href="~/MyBookings.aspx">My Bookings</a></li>
+                </ul>
+
+            </div>
+        </div>
+
+        <div class="container body-content" style="margin-top:70px;">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+
+            <footer>
+                <hr />
+                <p>&copy; <%: DateTime.Now.Year %> - Smart Event & Workshop Booking System</p>
+            </footer>
+        </div>
+    </form>
+</body>
+</html>
